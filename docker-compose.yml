@@ -15,10 +15,9 @@ services:
       dockerfile: Dockerfile
     environment:
       - NODE_ENV=development
+      - MONGO_URI=mongodb+srv://MLA_admin:This_is_my_password@mla-grp2.uzvpqwo.mongodb.net/test
     ports:
       - "5300:5300"
-    depends_on:
-      - mongodb
     networks:
       - app-network
 
@@ -27,12 +26,13 @@ services:
       context: ./analytics
       dockerfile: Dockerfile
     environment:
-      - NODE_ENV=development
-      - MONGO_URI=mongodb://root:cfgmla23@mongodb:27017
+      - MONGO_URI=mongodb+srv://MLA_admin:This_is_my_password@mla-grp2.uzvpqwo.mongodb.net/
+      - MONGO_DB=test
+      - FLASK_APP=app.py
+      - FLASK_ENV=development
+      - PYTHONUNBUFFERED=1
     ports:
       - "5050:5050"
-    depends_on:
-      - mongodb
     networks:
       - app-network
 
@@ -42,29 +42,12 @@ services:
       dockerfile: Dockerfile
     environment:
       - SPRING_DATA_MONGODB_DATABASE=test
-      - SPRING_DATA_MONGODB_URI=mongodb://root:cfgmla23@mongodb:27017
+      - SPRING_DATA_MONGODB_URI=mongodb+srv://MLA_admin:This_is_my_password@mla-grp2.uzvpqwo.mongodb.net/
     ports:
       - "8080:8080"
-    depends_on:
-      - mongodb
-    networks:
-      - app-network
-
-  mongodb:
-    image: mongo:latest
-    environment:
-      - MONGO_INITDB_ROOT_USERNAME=root
-      - MONGO_INITDB_ROOT_PASSWORD=cfgmla23
-    ports:
-      - "27017:27017"
-    volumes:
-      - mongodbdata:/data/db
     networks:
       - app-network
 
 networks:
   app-network:
     driver: bridge
-
-volumes:
-  mongodbdata:

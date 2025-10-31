@@ -1,0 +1,84 @@
+### General ignores
+# Environment files
+.env
+.env.*
+
+# Logs
+logs/
+*.log
+
+# Node modules
+node_modules/
+
+# Build outputs
+dist/
+build/
+coverage/
+coverage.*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+### Node / frontend specific
+# Frontend app
+frontend/node_modules/
+frontend/build/
+frontend/.cache/
+frontend/.env
+
+# Activity-tracking (Express/Mongoose)
+activity-tracking/node_modules/
+activity-tracking/dist/
+activity-tracking/.env
+activity-tracking/cypress/videos/
+activity-tracking/cypress/screenshots/
+
+### Java / Gradle (authservice)
+# Gradle and build outputs
+authservice/.gradle/
+authservice/build/
+authservice/target/
+authservice/out/
+
+# IntelliJ / IDE files
+authservice/*.iml
+authservice/.idea/
+
+### Python (analytics)
+analytics/.venv/
+analytics/venv/
+analytics/env/
+analytics/__pycache__/
+analytics/*.pyc
+__pycache__/
+*.pyc
+.pytest_cache/
+
+### Docker
+# Ignore local docker env files and overrides
+**/.env
+docker-compose.override.yml
+docker-compose.*.yml
+
+### IDEs and editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+### Misc
+*.sqlite
+*.db
+*.pem
+*.key
+*.crt
+*.tmp
+
+# Exclude build artifacts and temporary files created by various tools
+.cache/
+.temp/
+
