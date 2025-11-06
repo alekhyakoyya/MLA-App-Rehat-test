@@ -1,0 +1,6 @@
+:root {
+  --actionBar-toggledBackground: #383a49;
+}
+.action-bar.toggled {
+  background-color: var(--actionBar-toggledBackground);
+}
