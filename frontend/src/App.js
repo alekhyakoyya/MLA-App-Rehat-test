@@ -10,8 +10,7 @@ import Footer from './components/footer';
 import Login from './pages/Login/login';
 import Signup from './pages/Signup/signup';
 import Journal from './pages/Journal/journal';
-import logo from './assets/img/CFG_logo.png'; 
-import new_logo from './assets/img/Fitzy.png';
+import new_logo from './assets/img/Fitzy_logo.png';
 import ThemeToggle from './components/themeToggle/ThemeToggle';
 
 function App() {

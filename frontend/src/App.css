@@ -8,7 +8,7 @@
   --bg4: #b08555;
   --text-color: #2b2724;
   --accent: #a47c48;
-  --title-gradient: linear-gradient(90deg, #7b4a12, #d4b48a, #f2e3ca);
+  --title-gradient: linear-gradient(90deg, #332719, #5a4b38, #f2e3ca);
 }
 
 /* 🌙 Dark Theme */
@@ -16,7 +16,7 @@
   --bg1: #2e2b29;
   --bg2: #3b3734;
   --bg3: #5b514b;
-  --bg4: #8c7b6b;
+  --bg4: #635d58;
   --text-color: #f4ede6;
   --accent: #d9b88c;
   --title-gradient: linear-gradient(90deg, #e3cda5, #fff0d2, #d9b88c);
@@ -93,11 +93,13 @@ body.light-theme {
 #appLogo {
   width: 150px;
   height: auto;
-  transition: transform 0.3s ease;
+  transition: filter 0.3s ease, transform 0.3s ease;
 }
 #appLogo:hover {
-  transform: rotate(10deg) scale(1.1);
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(47, 36, 22, 0.15);
 }
+
 
 /* App wrapper */
 .App {
@@ -230,3 +232,29 @@ input#duration {
 .App.dark-theme .navbar {
   background-color: #3b332f;
 }
+
+/* Active nav link styling */
+/* Active nav link styling */
+.custom-nav-link.active-nav {
+  font-weight: 700;
+  color: var(--accent) !important;
+  border-bottom: 2px solid var(--accent);
+  border-radius: 4px;
+  transition: color 0.3s ease, border-bottom 0.3s ease;
+}
+
+/* Light theme active nav fix */
+.App.light-theme .custom-nav-link.active-nav {
+  color: #fff !important;
+  background-color: var(--accent);
+  border-radius: 4px;
+  padding: 6px 12px;
+  border-bottom: 2px solid #fff;
+}
+
+/* Optional hover effect for all nav links */
+.custom-nav-link:hover {
+  color: #c8a36a !important;
+}
+
+

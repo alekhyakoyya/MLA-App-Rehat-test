@@ -1,13 +1,13 @@
 import React from 'react';
 import { Navbar, Nav } from 'react-bootstrap';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 const NavbarComponent = ({ onLogout }) => {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const onNavigate = (route) => {
-    console.log('Navigating to:', route);  
-    switch(route) {
+    switch (route) {
       case 'TrackExercise':
         navigate('/trackExercise');
         break;
@@ -27,12 +27,27 @@ const NavbarComponent = ({ onLogout }) => {
       <Navbar.Toggle aria-controls="basic-navbar-nav" />
       <Navbar.Collapse id="basic-navbar-nav">
         <Nav className="mr-auto">
-        <Nav>
-          <Nav.Link className="custom-nav-link" onClick={() => onNavigate('TrackExercise')}>Track New Exercise</Nav.Link>
-          <Nav.Link className="custom-nav-link" onClick={() => onNavigate('Statistics')}>Statistics</Nav.Link>
-          <Nav.Link className="custom-nav-link" onClick={() => onNavigate('Journal')}>Weekly Journal</Nav.Link>
-          <Nav.Link className="custom-nav-link" onClick={onLogout}>Logout</Nav.Link>
-        </Nav>
+          <Nav.Link
+            className={`custom-nav-link ${location.pathname === '/trackExercise' ? 'active-nav' : ''}`}
+            onClick={() => onNavigate('TrackExercise')}
+          >
+            Track New Exercise
+          </Nav.Link>
+          <Nav.Link
+            className={`custom-nav-link ${location.pathname === '/statistics' ? 'active-nav' : ''}`}
+            onClick={() => onNavigate('Statistics')}
+          >
+            Statistics
+          </Nav.Link>
+          <Nav.Link
+            className={`custom-nav-link ${location.pathname === '/journal' ? 'active-nav' : ''}`}
+            onClick={() => onNavigate('Journal')}
+          >
+            Weekly Journal
+          </Nav.Link>
+          <Nav.Link className="custom-nav-link" onClick={onLogout}>
+            Logout
+          </Nav.Link>
         </Nav>
       </Navbar.Collapse>
     </Navbar>

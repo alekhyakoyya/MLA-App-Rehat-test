@@ -1,0 +1,145 @@
+/* Signup container */
+.signupContainer {
+  background: var(--bg2);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  max-width: 550px;
+  margin: 40px auto;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* Title */
+.signupContainer h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2rem;
+  background: var(--title-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 25px;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* Form groups */
+.signupContainer .formGroup,
+.signupContainer .form-group {
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+/* Labels */
+.signupContainer label,
+.signupContainer .form-label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text-color);
+}
+
+/* Inputs & selects */
+.signupContainer input,
+.signupContainer select,
+.signupContainer .form-control {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--bg3);
+  border-radius: 8px;
+  background-color: var(--bg1);
+  color: var(--text-color);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.signupContainer input:focus,
+.signupContainer select:focus,
+.signupContainer .form-control:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 6px rgba(164, 124, 72, 0.4);
+  outline: none;
+}
+
+/* Error state overrides */
+.signupContainer .form-control.is-invalid {
+  border-color: #d9534f; /* Bootstrap danger red */
+  box-shadow: 0 0 6px rgba(217, 83, 79, 0.4);
+}
+
+.signupContainer .form-control.is-invalid:focus {
+  border-color: #d9534f;
+  box-shadow: 0 0 8px rgba(217, 83, 79, 0.6);
+}
+
+/* Success state overrides */
+.signupContainer .form-control.is-valid {
+  border-color: var(--accent);
+  box-shadow: 0 0 6px rgba(164, 124, 72, 0.4);
+}
+
+.signupContainer .form-control.is-valid:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 8px rgba(164, 124, 72, 0.6);
+}
+
+/* Inline feedback text */
+.signupContainer .invalid-feedback {
+  font-size: 0.85rem;
+  color: #d9534f;
+  margin-top: 4px;
+}
+
+.signupContainer .valid-feedback {
+  font-size: 0.85rem;
+  color: var(--accent);
+  margin-top: 4px;
+}
+
+/* Submit button */
+.signupContainer .btn-primary,
+.signupContainer .submitBtn {
+  width: 100%;
+  padding: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.signupContainer .btn-primary:hover,
+.signupContainer .submitBtn:hover {
+  background: var(--bg4);
+  transform: translateY(-2px);
+}
+
+/* Error alert */
+.signupContainer .alert {
+  margin-bottom: 20px;
+  border-radius: 8px;
+}
+
+/* Login link */
+.signupContainer p {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.95rem;
+}
+.signupContainer a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.signupContainer a:hover {
+  text-decoration: underline;
+}
+
+/* Date input calendar icon */
+.signupContainer input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(40%) sepia(20%) saturate(300%) hue-rotate(10deg);
+  cursor: pointer;
+  transition: filter 0.3s ease;
+}
+
+.signupContainer input[type="date"]:hover::-webkit-calendar-picker-indicator {
+  filter: invert(60%) sepia(30%) saturate(400%) hue-rotate(20deg);
+}
