@@ -1,5 +1,43 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;700&family=Orbitron:wght@600;800&display=swap');
 
+/* 🌤 Default Light Theme */
+:root {
+  --bg1: #faf5ef;
+  --bg2: #e9dfd2;
+  --bg3: #d4b48a;
+  --bg4: #b08555;
+  --text-color: #2b2724;
+  --accent: #a47c48;
+  --title-gradient: linear-gradient(90deg, #7b4a12, #d4b48a, #f2e3ca);
+}
+
+/* 🌙 Dark Theme */
+[data-theme='dark'] {
+  --bg1: #2e2b29;
+  --bg2: #3b3734;
+  --bg3: #5b514b;
+  --bg4: #8c7b6b;
+  --text-color: #f4ede6;
+  --accent: #d9b88c;
+  --title-gradient: linear-gradient(90deg, #e3cda5, #fff0d2, #d9b88c);
+}
+
+/* 🌞 Light Theme Container */
+.App.light-theme .componentContainer {
+  background-color: #f7f4f1;
+  color: #2c2c2c;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 🌚 Dark Theme Container */
+.App.dark-theme .componentContainer {
+  background-color: #2b2623;
+  color: #f0e8e2;
+  box-shadow: 0 2px 15px rgba(255, 255, 255, 0.05);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Reset + Base */
 body, html, div, h1, h2, h3, p, button {
   margin: 0;
   padding: 0;
@@ -10,15 +48,58 @@ body, html, div, h1, h2, h3, p, button {
 }
 
 body {
-  line-height: 1;
-  color: #333; 
+  color: var(--text-color);
+  background: linear-gradient(-45deg, var(--bg1), var(--bg2), var(--bg3), var(--bg4));
+  background-size: 400% 400%;
+  animation: warmFlow 18s ease infinite;
+  transition: background 1s ease, color 0.5s ease;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
+/* Animated background flow */
+@keyframes warmFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Subtle overlay glow pattern */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+  background-size: 80px 80px;
+  animation: floatyGlow 12s linear infinite;
+  opacity: 0.5;
+}
+
+@keyframes floatyGlow {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100px); }
+}
+
+/* Light mode readability enhancement */
+body.light-theme {
+  background-blend-mode: lighten;
+}
+
+/* Logo hover */
 #appLogo {
   width: 150px;
   height: auto;
+  transition: transform 0.3s ease;
+}
+#appLogo:hover {
+  transform: rotate(10deg) scale(1.1);
 }
 
+/* App wrapper */
 .App {
   text-align: center;
   max-width: 650px;
@@ -26,10 +107,28 @@ body {
   padding: 20px;
 }
 
+/* App title - warm glowing text */
 .appTitle h1 {
-  color: #F54996ff;
-  font-size: 36px;
-  margin: 40px 0 40px 0;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 3rem;
+  letter-spacing: 2px;
+  background: var(--title-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-transform: uppercase;
+  font-weight: 800;
+  animation: glow 2s ease-in-out infinite alternate;
+  transition: background 0.8s ease;
+  text-shadow: 1px 1px 8px rgba(0, 0, 0, 0.25);
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 10px #c5a774, 0 0 20px #a47c48;
+  }
+  to {
+    text-shadow: 0 0 20px #d9b88c, 0 0 30px #a47c48;
+  }
 }
 
 .appTitle {
@@ -41,86 +140,93 @@ form {
   margin-bottom: 20px;
 }
 
-
+/* Buttons */
 button.navigationButton {
-  background-color: #F54996ff; 
-  color: white; 
+  background-color: #a47c48;
+  color: #fff;
   border: none;
   padding: 10px 20px;
   font-size: 16px;
   cursor: pointer;
   transition: background-color 0.3s ease;
   margin-bottom: 50px;
+  border-radius: 4px;
 }
 
 button.navigationButton:hover {
-  background-color: #ff66b2;
+  background-color: #c8a36a;
 }
 
-/* Style the success message */
+/* Success message */
 p.successMessage {
-  color: green;
+  color: #6a9e5c;
   margin-bottom: 20px;
 }
 
+/* Component container */
 .componentContainer {
+  border-radius: 8px;
   padding: 30px;
-  background-color: #f0f0f0; 
-  border-radius: 5px; 
+  transition: background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
 }
 
+/* Buttons - Bootstrap override */
 .btn-primary {
-  background-color: #F54996 !important;
-  border-color: #F54996ff !important;
+  background-color: #a47c48 !important;
+  border-color: #a47c48 !important;
 }
-
 .btn-primary:hover {
-  background-color: #f03087 !important; 
-  border-color: #F54996ff !important; 
+  background-color: #c8a36a !important;
+  border-color: #c8a36a !important;
 }
-
 .btn-success {
-  background-color: #F54996 !important;
-  border-color: #F54996ff !important;
+  background-color: #a47c48 !important;
+  border-color: #a47c48 !important;
 }
-
 .btn-success:hover {
-  background-color: #f03087 !important;  
-  border-color: #F54996ff !important; 
+  background-color: #c8a36a !important;
+  border-color: #c8a36a !important;
 }
 
+/* Form spacing */
 input#duration {
-  width: 20%; 
-  margin: auto; 
+  width: 20%;
+  margin: auto;
 }
-
 .form-margin {
   margin-top: 30px;
   margin-bottom: 30px;
 }
 
+/* Footer */
 .footer {
   text-align: center;
   padding: 10px;
   font-size: 12px;
-  color: lightgrey;
+  color: #9c8f80;
   position: relative;
   bottom: 0;
   width: 100%;
 }
-
-.navbar {
-  background-color: #F54996;
+.App.dark-theme .footer {
+  color: #cbbfba;
 }
 
+/* Navbar */
+.navbar {
+  background-color: #a47c48;
+}
 .navbar-nav {
   margin: 0 auto !important;
 }
-
 .custom-nav-link {
   margin-right: 40px;
 }
-
 .signup {
   margin: 20px;
+}
+
+/* Dark navbar */
+.App.dark-theme .navbar {
+  background-color: #3b332f;
 }

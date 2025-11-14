@@ -1,20 +1,29 @@
 import React from 'react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import NavbarComponent from './components/navbar';
-import TrackExercise from './components/trackExercise';
-import Statistics from './components/statistics';
+import TrackExercise from './pages/TrackExercise/trackExercise';
+import Statistics from './pages/Statistics/statistics';
 import Footer from './components/footer';
-import Login from './components/login';
-import Signup from './components/signup';
-import Journal from './components/journal';
-import logo from './img/CFG_logo.png'; // Update the path to your logo file
+import Login from './pages/Login/login';
+import Signup from './pages/Signup/signup';
+import Journal from './pages/Journal/journal';
+import logo from './assets/img/CFG_logo.png'; 
+import new_logo from './assets/img/Fitzy.png';
+import ThemeToggle from './components/themeToggle/ThemeToggle';
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [currentUser, setCurrentUser] = useState('');
+
+  const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }, [theme]);
 
   const handleLogout = () => {
     setIsLoggedIn(false);
@@ -27,11 +36,12 @@ function App() {
   };
 
   return (
-    <div className="App">
+    <div className={`App ${theme}-theme`}>
+      <ThemeToggle theme={theme} setTheme={setTheme} />
       <Router>
         <div className="appTitle">
-          <h1>MLA Fitnesss App</h1>
-          <img src={logo} alt="CFG Fitness App Logo" id="appLogo" />
+          <h1>Fitzy</h1>
+          <img src={new_logo} alt="CFG Fitness App Logo" id="appLogo" />
         </div>
 
         {isLoggedIn && <NavbarComponent onLogout={handleLogout} />}

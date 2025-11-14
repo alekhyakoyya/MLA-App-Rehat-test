@@ -1,0 +1,23 @@
+.themeToggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: var(--accent);
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.4s ease, transform 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  color: white;
+  z-index: 999;
+}
+
+.themeToggle:hover {
+  background: var(--bg4);
+  transform: scale(1.1);
+}
