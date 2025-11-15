@@ -23,7 +23,9 @@ public class AuthController {
         if (userRepository.existsByUsername(user.getUsername())) {
             return ResponseEntity.badRequest().body("User already exists - please log in");
         }
-
+        if (userRepository.existsByContact(user.getContact())) {
+            return ResponseEntity.badRequest().body("Email or mobile number already registered");
+        }
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         userRepository.save(user);
         return ResponseEntity.ok("User registered successfully!");

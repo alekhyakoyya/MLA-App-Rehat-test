@@ -8,8 +8,7 @@ const Signup = ({ onSignup }) => {
     username: '',
     password: '',
     confirmPassword: '',
-    email: '',
-    mobile: '',
+    contact:'',
     fullName: '',
     birthdate: '',
     gender: '',
@@ -29,13 +28,16 @@ const Signup = ({ onSignup }) => {
       newErrors.username = 'Username is required';
     }
 
-    if (formData.email && !/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = 'Invalid email format';
+    const contact = formData.contact.trim();
+    const isEmail = /\S+@\S+\.\S+/.test(contact);
+    const isMobile = /^\d{10}$/.test(contact);
+
+    if (!contact) {
+      newErrors.contact = 'Email or mobile number is required';
+    } else if (!isEmail && !isMobile) {
+      newErrors.contact = 'Enter a valid email or 10-digit mobile number';
     }
 
-    if (formData.mobile && !/^\d{10}$/.test(formData.mobile)) {
-      newErrors.mobile = 'Mobile number must be 10 digits';
-    }
 
     if (formData.password.length < 6) {
       newErrors.password = 'Password must be at least 6 characters';
@@ -64,13 +66,6 @@ const Signup = ({ onSignup }) => {
   const handleSignup = async (e) => {
     e.preventDefault();
     setSubmitError('');
-
-    // Final validation: email OR mobile required
-    if (!formData.email && !formData.mobile) {
-      setSubmitError('Please provide either Email or Mobile number.');
-      return;
-    }
-
     if (Object.keys(errors).length > 0) {
       setSubmitError('Please fix the highlighted errors before submitting.');
       return;
@@ -108,33 +103,18 @@ const Signup = ({ onSignup }) => {
           />
           <Form.Control.Feedback type="invalid">{errors.username}</Form.Control.Feedback>
         </Form.Group>
-
-        <Form.Group controlId="formBasicEmail">
-          <Form.Label>Email</Form.Label>
+        <Form.Group controlId="formContact">
+          <Form.Label>Email or Mobile Number</Form.Label>
           <Form.Control
-            type="email"
-            placeholder="Enter email"
-            name="email"
-            value={formData.email}
+            type="text"
+            placeholder="Enter email or mobile number"
+            name="contact"
+            value={formData.contact}
             onChange={handleInputChange}
-            isInvalid={!!errors.email}
+            isInvalid={!!errors.contact}
           />
-          <Form.Control.Feedback type="invalid">{errors.email}</Form.Control.Feedback>
+          <Form.Control.Feedback type="invalid">{errors.contact}</Form.Control.Feedback>
         </Form.Group>
-
-        <Form.Group controlId="formBasicMobile">
-          <Form.Label>Mobile Number</Form.Label>
-          <Form.Control
-            type="tel"
-            placeholder="Enter mobile number"
-            name="mobile"
-            value={formData.mobile}
-            onChange={handleInputChange}
-            isInvalid={!!errors.mobile}
-          />
-          <Form.Control.Feedback type="invalid">{errors.mobile}</Form.Control.Feedback>
-        </Form.Group>
-
         <Form.Group controlId="formBasicPassword">
           <Form.Label>Password</Form.Label>
           <Form.Control
