@@ -10,7 +10,8 @@ import FitnessCenterIcon from '@material-ui/icons/FitnessCenter';
 import OtherIcon from '@material-ui/icons/HelpOutline';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-
+import { useEffect } from 'react';
+ 
 const TrackExercise = ({ currentUser }) => {
   const [state, setState] = useState({
     exerciseType: '',
@@ -20,10 +21,32 @@ const TrackExercise = ({ currentUser }) => {
     date: new Date(),
   });
   const [message, setMessage] = useState('');
+  // Team2AV1 - living tracking code changes 
+  const [isTracking, setIsTracking] = useState(false);   // Start/Stop state
+  const [startTime, setStartTime] = useState(null);      // Timestamp when activity starts
+  const [liveDuration, setLiveDuration] = useState(0);   // Duration in minutes
+  const [steps, setSteps] = useState(0);                // Optional: steps counter
+  const [distance, setDistance] = useState(0);          // Optional: distance in km
+  //*
   const today = new Date();
   const twoDaysBack = new Date();
   twoDaysBack.setDate(today.getDate() - 2);
+    useEffect(() => {
+    let interval;
+    if (isTracking && startTime) {
+      interval = setInterval(() => {
+        const diffMs = Date.now() - startTime;
+        setLiveDuration(Math.floor(diffMs / 60000)); // duration in minutes
 
+        // Optional: simulate steps and distance
+        setSteps(prev => prev + Math.floor(Math.random() * 5));
+        setDistance(prev => +(prev + Math.random() * 0.01).toFixed(2));
+      }, 1000);
+    } else {
+      clearInterval(interval);
+    }
+    return () => clearInterval(interval);
+  }, [isTracking, startTime]);
   const onSubmit = async (e) => {
     e.preventDefault();
     // Date validation starts - Team2AV1 ##
@@ -43,12 +66,21 @@ const TrackExercise = ({ currentUser }) => {
     const dataToSubmit = {
       username: currentUser,
       ...state,
+      duration: isTracking ? liveDuration : state.duration,
+      steps,
+      distance,
     };
 
     try {
       const response = await trackExercise(dataToSubmit);
       console.log(response.data);
-
+      // RESET LIVE TRACKING HERE
+      setIsTracking(false);  // stop tracking
+      setStartTime(null);    // reset start time
+      setLiveDuration(0);    // reset duration
+      setSteps(0);           // reset steps
+      setDistance(0);        // reset distance
+      // Reset form fields
       setState({
         exerciseType: '',
         description: '',
@@ -67,8 +99,40 @@ const TrackExercise = ({ currentUser }) => {
   return (
     <div>
       <h3>Track exercise</h3>
+        {/* START/STOP BUTTON GOES HERE */}
+    <div style={{ textAlign: 'center', marginBottom: '20px' }}>
+      <Button
+        variant={isTracking ? "danger" : "success"}
+        onClick={() => {
+          if (!state.exerciseType) {
+            alert("Please select an activity first!");
+            return;
+          }
+          if (isTracking) {
+            setState(prev => ({ ...prev, duration: liveDuration }));
+            setIsTracking(false);  // stop tracking
+            setStartTime(null);    // reset start time
+          } else {
+            setIsTracking(true);   // start tracking
+            setStartTime(Date.now()); // store start time
+            setSteps(0);           // reset steps
+            setDistance(0);        // reset distance
+            setLiveDuration(0);    // reset duration
+          }
+        }}
+      >
+        {isTracking ? "Stop" : "Start"}
+      </Button>
+      {/* Display live duration and stats while tracking */}
+      {isTracking && (
+        <div style={{ marginTop: '10px' }}>
+          <p>Duration: {liveDuration} min</p>
+          <p>Steps: {steps} | Distance: {distance} km</p>
+        </div>
+      )}
+    </div>
+    {/* END OF START/STOP BUTTON */}
       <Form onSubmit={onSubmit} style={{ maxWidth: '400px', margin: 'auto' }}>
-
         <Form.Group controlId="formDate" className="form-margin">
           <Form.Label>Date:</Form.Label>
           <DatePicker
@@ -79,7 +143,7 @@ const TrackExercise = ({ currentUser }) => {
             minDate={twoDaysBack} // cannot pick older than 2 days  //## Team2AV1
           />
         </Form.Group>
-        <div style={{ marginBottom: '20px' }}>
+         {/*  <div style={{ marginBottom: '20px' }}>
           <IconButton color={state.exerciseType === 'Running' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Running' })}>
             <DirectionsRunIcon fontSize="large" />
           </IconButton>
@@ -95,6 +159,25 @@ const TrackExercise = ({ currentUser }) => {
           <IconButton color={state.exerciseType === 'Other' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Other' })}>
             <OtherIcon fontSize="large" />
           </IconButton>
+        </div> 
+      */}
+        <div style={{ marginBottom: '20px' }}>
+          {[
+            { name: 'Running', icon: <DirectionsRunIcon fontSize="large" /> },
+            { name: 'Cycling', icon: <BikeIcon fontSize="large" /> },
+            { name: 'Swimming', icon: <PoolIcon fontSize="large" /> },
+            { name: 'Gym', icon: <FitnessCenterIcon fontSize="large" /> },
+            { name: 'Other', icon: <OtherIcon fontSize="large" /> }
+          ].map((act) => (
+            <IconButton
+              key={act.name}
+              color={state.exerciseType === act.name ? "primary" : "default"}
+              onClick={() => !isTracking && setState({ ...state, exerciseType: act.name })}
+              disabled={isTracking}
+            >
+              {act.icon}
+            </IconButton>
+          ))}
         </div>
         <Form.Group controlId="description" style={{ marginBottom: '20px' }}>
           <Form.Label>Description:</Form.Label>
@@ -107,15 +190,21 @@ const TrackExercise = ({ currentUser }) => {
           />
         </Form.Group>
         <Form.Group controlId="duration" style={{ marginBottom: '40px' }}>
-          <Form.Label>Duration (in minutes):</Form.Label>
-          <Form.Control
+        <Form.Label>Duration (in minutes):</Form.Label>
+        <Form.Control
             type="number"
             required
             min={1}
             max={1440}
-            value={state.duration}
-            onChange={(e) => setState({ ...state, duration: e.target.value })}
+            value={isTracking ? liveDuration : state.duration}  // use liveDuration while tracking
+            onChange={(e) => {
+              if (!isTracking) {  // only allow manual input when not tracking
+                setState({ ...state, duration: e.target.value });
+              }
+            }}
+            disabled={isTracking}  // disable input during tracking
           />
+          {isTracking && <small style={{ color: 'gray' }}>Tracking in progress. Duration updates automatically.</small>}
         </Form.Group>
         <Button variant="success" type="submit">
           Save activity
