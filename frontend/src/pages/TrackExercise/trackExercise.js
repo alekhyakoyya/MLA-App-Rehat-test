@@ -14,15 +14,32 @@ import 'react-datepicker/dist/react-datepicker.css';
 const TrackExercise = ({ currentUser }) => {
   const [state, setState] = useState({
     exerciseType: '',
+    customExercise: '',  // Team2AV1
     description: '',
     duration: 0,
     date: new Date(),
   });
   const [message, setMessage] = useState('');
+  const today = new Date();
+  const twoDaysBack = new Date();
+  twoDaysBack.setDate(today.getDate() - 2);
 
   const onSubmit = async (e) => {
     e.preventDefault();
-
+    // Date validation starts - Team2AV1 ##
+    if (!state.date || isNaN(state.date.getTime())) {
+    setMessage('Please select a valid date.');
+    return;
+    }
+    if (state.date > today) {
+    setMessage('Date cannot be in the future.');
+    return;
+    }
+    if (state.date < twoDaysBack) {
+    setMessage('You can only log exercises for the last 2 days.');
+    return;
+    }
+    // Date validation ends - Team2AV1 ##
     const dataToSubmit = {
       username: currentUser,
       ...state,
@@ -58,6 +75,8 @@ const TrackExercise = ({ currentUser }) => {
             selected={state.date}
             onChange={(date) => setState({ ...state, date })}
             dateFormat="yyyy/MM/dd"
+            maxDate={today}  // cannot pick future      
+            minDate={twoDaysBack} // cannot pick older than 2 days  //## Team2AV1
           />
         </Form.Group>
         <div style={{ marginBottom: '20px' }}>
@@ -92,6 +111,8 @@ const TrackExercise = ({ currentUser }) => {
           <Form.Control
             type="number"
             required
+            min={1}
+            max={1440}
             value={state.duration}
             onChange={(e) => setState({ ...state, duration: e.target.value })}
           />
