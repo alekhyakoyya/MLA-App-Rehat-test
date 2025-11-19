@@ -48,6 +48,17 @@ services:
     networks:
       - app-network
 
+  notificationservice:
+    build:
+      context: ./notification
+      dockerfile: Dockerfile
+    env_file:
+      - ./notification/.env
+    ports:
+      - "5001:5001"
+    networks:
+      - app-network
+
 networks:
   app-network:
     driver: bridge

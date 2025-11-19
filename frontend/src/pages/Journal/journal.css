@@ -1,0 +1,109 @@
+/* 🏋️ Journal Container (Adaptive with Theme) */
+.journal-container {
+  max-width: 600px;
+  margin: auto;
+  background-color: var(--bg2);
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  transition: background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+  color: var(--text-color);
+}
+
+/* 🌙 Dark Mode Styling */
+[data-theme='dark'] .journal-container {
+  background-color: var(--bg2);
+  box-shadow: 0 2px 15px rgba(255,255,255,0.05);
+  color: var(--text-color);
+}
+
+/* Section Title */
+.journal-container h4 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  background: var(--title-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+/* 🗓 Date Range Navigation */
+.date-range {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.date-range span {
+  font-weight: 600;
+  color: var(--text-color);
+  background: rgba(0, 0, 0, 0.05);
+  padding: 5px 15px;
+  border-radius: 6px;
+  transition: background 0.4s ease;
+}
+
+/* Dark theme improvement */
+[data-theme='dark'] .date-range span {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* 📝 Exercise List */
+ul {
+  padding-left: 0;
+  list-style: none;
+}
+
+.exercise-journal-data {
+  background: linear-gradient(135deg, var(--bg3), var(--bg4));
+  color: #fff;
+  margin-bottom: 10px;
+  padding: 12px;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.exercise-journal-data:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* No Data State */
+.journal-container li {
+  text-align: center;
+  color: var(--text-color);
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 6px;
+  padding: 10px;
+}
+
+[data-theme='dark'] .journal-container li {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ⏪⏩ Small Buttons */
+.button-small {
+  background-color: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.button-small:hover {
+  background-color: #c8a36a;
+  transform: scale(1.05);
+}
+
+[data-theme='dark'] .button-small:hover {
+  background-color: #e1bf91;
+  color: #2e2b29;
+}

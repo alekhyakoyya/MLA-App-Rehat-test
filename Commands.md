@@ -2,7 +2,10 @@
 docker-compose down -v; docker-compose rm -f; docker system prune -af
 
 ### Now rebuild and start the container
-docker-compose build --no-cache; docker-compose up
+docker-compose build; docker-compose up
+
+### Rebuild without cache
+docker-compose build --no-cache
 
 ### building and running just one microservice
-docker-compose build --no-cache analytics; docker-compose up analytics
+docker-compose build --no-cache frontend; docker-compose up analytics

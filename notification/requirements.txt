@@ -1,0 +1,9 @@
+Flask
+python-dotenv
+Flask
+python-dotenv
+gunicorn
+requests
+twilio
+gunicorn
+requests
