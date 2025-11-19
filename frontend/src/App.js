@@ -39,7 +39,7 @@ function App() {
       <ThemeToggle theme={theme} setTheme={setTheme} />
       <Router>
         <div className="appTitle">
-          <h1>Fitzy</h1>
+          <h1>Fitzyy</h1>
           <img src={new_logo} alt="CFG Fitness App Logo" id="appLogo" />
         </div>
 
