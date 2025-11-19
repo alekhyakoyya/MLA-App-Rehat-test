@@ -54,16 +54,16 @@ const TrackExercise = ({ currentUser }) => {
     e.preventDefault();
     // Date validation starts - Team2AV1 ##
     if (!state.date || isNaN(state.date.getTime())) {
-    setMessage('Please select a valid date.');
-    return;
+      setMessage('Please select a valid date.');
+      return;
     }
     if (state.date > today) {
-    setMessage('Date cannot be in the future.');
-    return;
+      setMessage('Date cannot be in the future.');
+      return;
     }
     if (state.date < twoDaysBack) {
-    setMessage('You can only log exercises for the last 2 days.');
-    return;
+      setMessage('You can only log exercises for the last 2 days.');
+      return;
     }
     // Date validation ends - Team2AV1 ##
     const dataToSubmit = {
@@ -151,33 +151,11 @@ const TrackExercise = ({ currentUser }) => {
           <Form.Control
             type="date"
             value={state.date.toISOString().split('T')[0]}
+            max={today.toISOString().split('T')[0]}
+            min={twoDaysBack.toISOString().split('T')[0]}
             onChange={(e) => setState({ ...state, date: new Date(e.target.value) })}
-          <DatePicker
-            selected={state.date}
-            onChange={(date) => setState({ ...state, date })}
-            dateFormat="yyyy/MM/dd"
-            maxDate={today}  // cannot pick future      
-            minDate={twoDaysBack} // cannot pick older than 2 days  //## Team2AV1
           />
         </Form.Group>
-         {/*  <div style={{ marginBottom: '20px' }}>
-          <IconButton color={state.exerciseType === 'Running' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Running' })}>
-            <DirectionsRunIcon fontSize="large" />
-          </IconButton>
-          <IconButton color={state.exerciseType === 'Cycling' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Cycling' })}>
-            <BikeIcon fontSize="large" />
-          </IconButton>
-          <IconButton color={state.exerciseType === 'Swimming' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Swimming' })}>
-            <PoolIcon fontSize="large" />
-          </IconButton>
-          <IconButton color={state.exerciseType === 'Gym' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Gym' })}>
-            <FitnessCenterIcon fontSize="large" />
-          </IconButton>
-          <IconButton color={state.exerciseType === 'Other' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Other' })}>
-            <OtherIcon fontSize="large" />
-          </IconButton>
-        </div> 
-      */}
         <div style={{ marginBottom: '20px' }}>
           {[
             { name: 'Running', icon: <DirectionsRunIcon fontSize="large" /> },

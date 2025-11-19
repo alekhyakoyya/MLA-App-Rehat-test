@@ -1,7 +1,7 @@
 ### General ignores
 # Environment files
-.env
-.env.*
+# .env
+# .env.*
 
 # Logs
 logs/
