@@ -14,6 +14,7 @@ const Journal = ({ currentUser }) => {
       const url = `http://localhost:5050/stats/weekly/?user=${currentUser}&start=${moment(startDate).format('YYYY-MM-DD')}&end=${moment(endDate).format('YYYY-MM-DD')}`;
       const response = await axios.get(url);
       console.log('API Response:', response.data);
+      
       if (response.data.stats && Array.isArray(response.data.stats)) {
         setExercises(response.data.stats);
       } else {
@@ -38,7 +39,6 @@ const Journal = ({ currentUser }) => {
     setStartDate(moment(startDate).add(1, 'weeks').startOf('week').toDate());
     setEndDate(moment(endDate).add(1, 'weeks').endOf('week').toDate());
   };
-
   return (
     <div className="journal-container">
       <h4>Weekly Exercise Journal</h4>
@@ -52,7 +52,7 @@ const Journal = ({ currentUser }) => {
         {exercises && exercises.length > 0 ? (
           exercises.map((exercise, index) => (
             <li key={index} className="exercise-journal-data">
-              {exercise.exerciseType} - {exercise.totalDuration} minutes
+              {exercise.exerciseType} - {exercise.totalDuration} minutes 
             </li>
           ))
         ) : (
