@@ -1,4 +1,4 @@
-# MLA Fitness App
+eate a new ser# MLA Fitness App
 
 A simple and interactive fitness tracking application built with multiple microservices and programming languages. This application allows users to track their exercises and monitor their progress over time.
 
