@@ -19,12 +19,12 @@ jobs:
 
       - name: Install dependencies
         run: |
-          cd MLA-app-Team2/activity-tracking
+          cd activity-tracking
           npm install
 
       - name: Run tests
         run: |
-          cd MLA-app-Team2/activity-tracking
+          cd activity-tracking
           npm test
 
   analytics:
@@ -39,7 +39,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install -r MLA-app-Team2/analytics/requirements.txt
+        run: pip install -r analytics/requirements.txt
 
       - name: Run tests
         run: echo "Add python test command here for analytics service"
@@ -57,7 +57,7 @@ jobs:
 
       - name: Build and Test AuthService
         run: |
-          cd MLA-app-Team2/authservice
+          cd authservice
           ./gradlew build test
 
   frontend:
@@ -73,11 +73,11 @@ jobs:
 
       - name: Install dependencies and build
         run: |
-          cd MLA-app-Team2/frontend
+          cd frontend
           npm install
           npm run build
 
       - name: Run tests
         run: |
-          cd MLA-app-Team2/frontend
+          cd frontend
           npm test
