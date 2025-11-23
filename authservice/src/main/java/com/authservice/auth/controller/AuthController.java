@@ -8,6 +8,7 @@ import java.util.Random;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -27,11 +28,14 @@ public class AuthController {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
+    @Autowired
     private Map<String, String> tokenStore = new ConcurrentHashMap<>();
 
-    private final RestTemplate restTemplate = new RestTemplate();
-    private final String notificationServiceUrl = "http://notificationservice:5001";
-
+    @Autowired
+    private RestTemplate restTemplate;
+    
+    @Value("${NOTIFICATION_SERVICE_URL}")
+    private String notificationServiceUrl;
 
     @PostMapping("/signup")
     public ResponseEntity<?> registerUser(@RequestBody User user) {

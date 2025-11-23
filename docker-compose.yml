@@ -43,6 +43,7 @@ services:
     environment:
       - SPRING_DATA_MONGODB_DATABASE=test
       - SPRING_DATA_MONGODB_URI=mongodb+srv://MLA_admin:This_is_my_password@mla-grp2.uzvpqwo.mongodb.net/
+      - NOTIFICATION_SERVICE_URL=http://notificationservice:5001
     ports:
       - "8080:8080"
     networks:
@@ -58,7 +59,6 @@ services:
       - "5001:5001"
     networks:
       - app-network
-
 networks:
   app-network:
     driver: bridge
