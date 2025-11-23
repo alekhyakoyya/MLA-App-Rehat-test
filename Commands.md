@@ -9,3 +9,6 @@ docker-compose build --no-cache
 
 ### building and running just one microservice
 docker-compose build --no-cache frontend; docker-compose up analytics
+
+### test auth service
+.\gradlew.bat test
