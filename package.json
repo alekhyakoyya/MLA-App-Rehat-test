@@ -1,5 +1,9 @@
 {
+  "scripts": {
+    "smoke:test": "node ci/smoke/smoke-tests.js"
+  },
   "devDependencies": {
-    "@cucumber/cucumber": "^12.2.0"
+    "@cucumber/cucumber": "^12.2.0",
+    "axios": "^1.5.0"
   }
 }
