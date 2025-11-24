@@ -71,7 +71,7 @@ jobs:
 
       - name: Start services with Docker Compose (CI)
         run: |
-          docker-compose -f .github/ci/docker-compose.ci.yml up -d --build
+          docker compose -f .github/ci/docker-compose.ci.yml up -d --build
 
       - name: Wait for services to become ready
         run: |
@@ -83,11 +83,11 @@ jobs:
           node-version: 18
 
       - name: Install smoke test dependencies
-        run: npm ci
+        run: npm install --legacy-peer-deps
 
       - name: Run smoke tests
         run: npm run smoke:test
 
       - name: Tear down services
         if: ${{ always() }}
-        run: docker-compose -f .github/ci/docker-compose.ci.yml down --volumes
+        run: docker compose -f .github/ci/docker-compose.ci.yml down --volumes
