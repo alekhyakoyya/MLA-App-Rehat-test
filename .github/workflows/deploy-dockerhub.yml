@@ -62,6 +62,12 @@ jobs:
           docker build -t ${{ secrets.DOCKER_USERNAME }}/mla-fitnessapp-analytics:latest -f Dockerfile .
           docker push ${{ secrets.DOCKER_USERNAME }}/mla-fitnessapp-analytics:latest
 
+      - name: Build, tag, and push image to Docker Hub (notification)
+        run: |
+          cd notification
+          docker build -t ${{ secrets.DOCKER_USERNAME }}/mla-fitnessapp-notification:latest -f Dockerfile .
+          docker push ${{ secrets.DOCKER_USERNAME }}/mla-fitnessapp-notification:latest
+
   smoke-tests:
     needs: build
     runs-on: ubuntu-latest
