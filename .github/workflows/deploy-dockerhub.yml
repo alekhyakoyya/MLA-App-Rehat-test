@@ -35,7 +35,7 @@ jobs:
       - name: Install and build Frontend
         run: |
           cd frontend
-          npm ci
+          npm install --legacy-peer-deps
           npm run build
 
       - name: Build, tag, and push image to Docker Hub (Frontend)
