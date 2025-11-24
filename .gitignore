@@ -58,7 +58,7 @@ __pycache__/
 
 ### Docker
 # Ignore local docker env files and overrides
-**/.env
+# **/.env
 docker-compose.override.yml
 docker-compose.*.yml
 
