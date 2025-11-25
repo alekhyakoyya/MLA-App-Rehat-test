@@ -38,7 +38,7 @@ const checks = [
     method: 'get',
     url: 'http://localhost:8080/api/auth/ping',
     // attach auth only when both env vars are present
-    axiosConfig: (AUTH_USER && AUTH_PASS) ? { auth: { username: AUTH_USER, password: AUTH_PASS } } : undefined,
+    //axiosConfig: (AUTH_USER && AUTH_PASS) ? { auth: { username: AUTH_USER, password: AUTH_PASS } } : undefined,
     validate: (res) => res.status === 200 && typeof res.data === 'string' && res.data.includes('pong'),
   },
   {
