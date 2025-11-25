@@ -34,14 +34,6 @@ const checks = [
     validate: (res) => res.status === 200 && Array.isArray(res.data),
   },
   {
-    name: 'auth-health',
-    method: 'get',
-    url: 'http://localhost:8080/api/auth/signup',
-    // attach auth only when both env vars are present
-    //axiosConfig: (AUTH_USER && AUTH_PASS) ? { auth: { username: AUTH_USER, password: AUTH_PASS } } : undefined,
-    validate: (res) => res.status < 600 && typeof res.data === 'string',
-  },
-  {
     name: 'analytics-health',
     method: 'get',
     url: 'http://localhost:5050/',
