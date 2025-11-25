@@ -1,0 +1,41 @@
+version: '3.8'
+services:
+  frontend:
+    build:
+      context: ../../frontend
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    restart: 'no'
+
+  activity-tracking:
+    build:
+      context: ../../activity-tracking
+      dockerfile: Dockerfile
+    ports:
+      - "5300:5300"
+    restart: 'no'
+
+  authservice:
+    build:
+      context: ../../authservice
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    restart: 'no'
+
+  analytics:
+    build:
+      context: ../../analytics
+      dockerfile: Dockerfile
+    ports:
+      - "5050:5050"
+    restart: 'no'
+
+  notification:
+    build:
+      context: ../../notification
+      dockerfile: Dockerfile
+    ports:
+      - "5001:5001"
+    restart: 'no'

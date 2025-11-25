@@ -6,16 +6,14 @@
 
 name: Deploy to Docker Hub
 
+
 on:
   pull_request:
-    types:
-      - closed
     branches:
       - main
 
 jobs:
   build:
-    if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     steps:
       - run: |
@@ -28,6 +26,17 @@ jobs:
         with:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Setup Node.js for frontend build
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install and build Frontend
+        run: |
+          cd frontend
+          npm install --legacy-peer-deps
+          npm run build
 
       - name: Build, tag, and push image to Docker Hub (Frontend)
         run: |
@@ -52,3 +61,42 @@ jobs:
           cd analytics
           docker build -t ${{ secrets.DOCKER_USERNAME }}/mla-fitnessapp-analytics:latest -f Dockerfile .
           docker push ${{ secrets.DOCKER_USERNAME }}/mla-fitnessapp-analytics:latest
+
+      - name: Build, tag, and push image to Docker Hub (notification)
+        run: |
+          cd notification
+          docker build -t ${{ secrets.DOCKER_USERNAME }}/mla-fitnessapp-notification:latest -f Dockerfile .
+          docker push ${{ secrets.DOCKER_USERNAME }}/mla-fitnessapp-notification:latest
+
+  smoke-tests:
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      AUTH_USER: ${{ secrets.AUTH_USER }}
+      AUTH_PASS: ${{ secrets.AUTH_PASS }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Start services with Docker Compose (CI)
+        run: |
+          docker compose -f .github/ci/docker-compose.ci.yml up -d --build
+
+      - name: Wait for services to become ready
+        run: |
+          sleep 12
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install smoke test dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Run smoke tests
+        run: npm run smoke:test
+
+      - name: Tear down services
+        if: ${{ always() }}
+        run: docker compose -f .github/ci/docker-compose.ci.yml down --volumes
