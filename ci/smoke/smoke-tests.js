@@ -2,6 +2,9 @@
 // Run with: node ci/smoke/smoke-tests.js
 const axios = require('axios');
 
+const AUTH_USER = process.env.AUTH_USERNAME;
+const AUTH_PASS = process.env.AUTH_PASSWORD;
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const checks = [
@@ -33,9 +36,10 @@ const checks = [
   {
     name: 'auth-health',
     method: 'get',
-    url: 'http://localhost:8080/actuator/health',
-    // Accept any HTTP response as "service is responding" (distinguish connection errors)
-    validate: (res) => typeof res.status === 'number' && res.status < 600,
+    url: 'http://localhost:8080/api/auth/ping',
+    // attach auth only when both env vars are present
+    axiosConfig: (AUTH_USER && AUTH_PASS) ? { auth: { username: AUTH_USER, password: AUTH_PASS } } : undefined,
+    validate: (res) => res.status === 200 && typeof res.data === 'string' && res.data.includes('pong'),
   },
   {
     name: 'analytics-health',
@@ -58,7 +62,10 @@ async function runCheck(check) {
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       // Accept all status codes so we can distinguish network failures from 4xx/5xx responses
-      const opts = { timeout: 3000, validateStatus: () => true };
+      let opts = { timeout: 3000, validateStatus: () => true };
+      if (check.axiosConfig && typeof check.axiosConfig === 'object') {
+        opts = { ...opts, ...check.axiosConfig };
+      }
       let res;
       if (check.method.toLowerCase() === 'get') {
         res = await axios.get(check.url, opts);
